@@ -1,0 +1,43 @@
+@base = http://127.0.0.1:19507
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/publish-kit
+Content-Type: application/json
+
+{
+  "item_id": "stage-crew-kit",
+  "spec": {
+    "tools": {
+      "drill": 1,
+      "driver": 1,
+      "saw": 1
+    },
+    "groups": [
+      "volunteer"
+    ],
+    "substitutes": {
+      "drill": [
+        "driver"
+      ],
+      "clamp": [
+        "drill"
+      ]
+    },
+    "available": [
+      "2026-12-03T10:00:00Z",
+      "2026-12-03T18:00:00Z"
+    ],
+    "deposit": 80,
+    "checkout_minutes": 10
+  },
+  "market": "warehouse",
+  "revision": 1,
+  "capacity": 2
+}

@@ -1,0 +1,297 @@
+[
+  {
+    "action": "publish-kit",
+    "data": {
+      "item_id": "stage-crew-kit",
+      "spec": {
+        "tools": {
+          "drill": 1,
+          "driver": 1,
+          "saw": 1
+        },
+        "groups": [
+          "volunteer"
+        ],
+        "substitutes": {
+          "drill": [
+            "driver"
+          ],
+          "clamp": [
+            "drill"
+          ]
+        },
+        "available": [
+          "2026-12-03T10:00:00Z",
+          "2026-12-03T18:00:00Z"
+        ],
+        "deposit": 80,
+        "checkout_minutes": 10
+      },
+      "market": "warehouse",
+      "revision": 1,
+      "capacity": 2
+    },
+    "expect": {
+      "revision": 1,
+      "changed": true
+    }
+  },
+  {
+    "action": "publish-kit",
+    "data": {
+      "item_id": "workbench-kit",
+      "spec": {
+        "tools": {
+          "drill": 1
+        },
+        "groups": [
+          "volunteer"
+        ],
+        "substitutes": {
+          "clamp": [
+            "drill"
+          ]
+        },
+        "available": [
+          "2026-12-03T10:00:00Z",
+          "2026-12-03T18:00:00Z"
+        ],
+        "deposit": 80,
+        "checkout_minutes": 10
+      },
+      "market": "warehouse",
+      "revision": 1,
+      "capacity": 2
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-event-needs",
+    "data": {
+      "audience": "build-night",
+      "market": "warehouse",
+      "request_id": "request-today",
+      "revision": 1,
+      "valid_from": "2026-12-03T10:00:00Z",
+      "valid_until": "2026-12-04T10:00:00Z",
+      "units": 1,
+      "criteria": {
+        "required": {
+          "clamp": 1,
+          "drill": 1
+        },
+        "use_interval": [
+          "2026-12-03T12:00:00Z",
+          "2026-12-03T14:00:00Z"
+        ],
+        "group": "volunteer",
+        "max_deposit": 90,
+        "substitution_limit": 2
+      }
+    },
+    "expect": {
+      "revision": 1,
+      "status": "open"
+    }
+  },
+  {
+    "action": "recommend-kit",
+    "data": {
+      "audience": "build-night",
+      "decision_id": "dispatch-list",
+      "request_id": "request-today",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "item_ids": [
+        "stage-crew-kit"
+      ],
+      "exclusions": {
+        "missing_tools": 1
+      }
+    }
+  },
+  {
+    "action": "preview-packing",
+    "data": {
+      "audience": "build-night",
+      "item_id": "stage-crew-kit",
+      "request_id": "request-today",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "substitutions": 2
+    }
+  },
+  {
+    "action": "hold-checkout",
+    "data": {
+      "audience": "build-night",
+      "decision_id": "dispatch-list",
+      "item_id": "workbench-kit",
+      "commitment_id": "rejected-one",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "error": {
+        "code": "unranked_candidate",
+        "message": "Select an item from the saved decision"
+      }
+    },
+    "error": 409
+  },
+  {
+    "action": "hold-checkout",
+    "data": {
+      "audience": "build-night",
+      "decision_id": "dispatch-list",
+      "item_id": "stage-crew-kit",
+      "commitment_id": "allocation-one",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "state": "held",
+      "request_revision": 1,
+      "item_revision": 1
+    }
+  },
+  {
+    "action": "publish-kit",
+    "data": {
+      "item_id": "corrupted-row",
+      "spec": {
+        "tools": {
+          "drill": 1,
+          "driver": 1,
+          "saw": 1
+        },
+        "groups": [
+          "volunteer"
+        ],
+        "substitutes": {
+          "drill": [
+            "driver"
+          ],
+          "clamp": [
+            "drill"
+          ]
+        },
+        "available": [
+          "2026-12-03T10:00:00Z",
+          "2026-12-03T18:00:00Z"
+        ],
+        "deposit": 80,
+        "checkout_minutes": 10
+      },
+      "market": "warehouse",
+      "revision": 1,
+      "capacity": true
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_action_input",
+        "message": "capacity must be an integer between 0 and 1000"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "confirm-checkout",
+    "data": {
+      "audience": "build-night",
+      "commitment_id": "allocation-one",
+      "as_of": "2026-12-03T10:01:00Z"
+    },
+    "expect": {
+      "state": "committed",
+      "item_id": "stage-crew-kit"
+    }
+  },
+  {
+    "action": "report-return",
+    "data": {
+      "audience": "build-night",
+      "event_id": "operating-result",
+      "commitment_id": "allocation-one",
+      "observed_at": "2026-12-03T10:03:00Z",
+      "code": "complete_return"
+    },
+    "expect": {
+      "changed": true,
+      "item_revision": 1
+    }
+  },
+  {
+    "action": "kit-performance",
+    "data": {
+      "item_id": "stage-crew-kit",
+      "item_revision": 1,
+      "as_of": "2026-12-03T10:03:00Z"
+    },
+    "expect": {
+      "samples": 1,
+      "codes": {
+        "complete_return": 1
+      }
+    }
+  },
+  {
+    "action": "decision-drift",
+    "data": {
+      "audience": "build-night",
+      "decision_id": "dispatch-list",
+      "as_of": "2026-12-03T10:03:00Z"
+    },
+    "expect": {
+      "request_changed": false,
+      "stale_items": [],
+      "expired": false
+    }
+  },
+  {
+    "action": "set-kit-status",
+    "data": {
+      "item_id": "stage-crew-kit",
+      "expected_revision": 1,
+      "status": "suspended"
+    },
+    "expect": {
+      "status": "suspended",
+      "revision": 2
+    }
+  },
+  {
+    "action": "recommend-kit",
+    "data": {
+      "audience": "build-night",
+      "decision_id": "post-correction",
+      "request_id": "request-today",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "item_ids": [],
+      "exclusions": {
+        "suspended": 1,
+        "missing_tools": 1
+      }
+    }
+  },
+  {
+    "action": "recommend-kit",
+    "data": {
+      "audience": "outsider",
+      "decision_id": "member-check",
+      "request_id": "request-today",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "error": {
+        "code": "unknown_request",
+        "message": "No matching request for the current audience"
+      }
+    },
+    "error": 404
+  }
+]
