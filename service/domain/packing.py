@@ -184,6 +184,11 @@ def public_result(decision):
 
 
 def issue(db, data):
+    if isinstance(data.get("request_ids"), list):
+        # Joint multi-event recommendation shares the batch contract.
+        from . import batch
+        batch_data = {**data, "batch_id": data.get("batch_id") or data.get("decision_id")}
+        return batch.issue(db, batch_data)
     identity = token(data["decision_id"], "decision_id")
     audience = token(data["audience"], "audience")
     request_id = token(data["request_id"], "request_id")
